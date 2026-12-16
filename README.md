@@ -26,17 +26,7 @@ The offline fixture assigns two older reports quality 0.65 and the count quality
 | Negative gain with quality at least 0.80 | +0.40 |
 | Any other case | -0.05 |
 
-```mermaid
-flowchart TD
-    A["Opinions and quality scores"] --> B["Discount by current trust"]
-    B --> C["Fuse all opinions"]
-    B --> D["Repeat with each agent omitted"]
-    C --> E["Compare entropies"]
-    D --> E
-    E --> F["Update all trust scores"]
-    F --> B
-    C --> G["Report decision probabilities"]
-```
+![Agent trust discounts each opinion. Entropy differences from leave-one-out fusion update trust for the next ballot.](docs/architecture.svg)
 
 The synthetic panel reuses the same opinions across rounds to isolate trust changes. A reduction in uncertainty does not guarantee a correct answer. Correlated sources and a poor judge can reinforce mistakes. These numbers illustrate the aggregation method and do not reproduce a benchmark.
 
