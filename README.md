@@ -18,7 +18,7 @@ The offline fixture assigns two older reports quality 0.65 and the count quality
 1. Each agent assigns nonnegative confidence to the same ordered alternatives. Any unassigned mass represents ignorance. Multiply each confidence by trust and evidence quality, moving the discounted mass back to ignorance.
 2. Intersect each pair of focal sets. Normalize surviving terms by their sum, equal to one minus the conflicting mass. Total conflict gives complete ignorance. This fallback can make the fold order matter, so agents are ordered by name.
 3. Divide ignorance equally among alternatives and add their singleton masses. These probabilities sum to one. The separately printed ignorance mass is already included.
-4. Measure information gain in bits as Shannon entropy without each agent minus entropy with all agents. Apply the adjustments below simultaneously, limiting trust to the interval from zero to one. Gains within 1e-12 bits of zero count as zero.
+4. Measure each agent’s information gain in bits as $`G_i = H_{-i} - H`$, where $`H_{-i}`$ is the Shannon entropy without agent $`i`$ and $`H`$ is the entropy with all agents. Treat $`|G_i| \le 10^{-12}`$ as zero. Apply the adjustments below simultaneously and clip trust to $`[0,1]`$.
 
 | Condition | Trust change |
 | --- | ---: |
